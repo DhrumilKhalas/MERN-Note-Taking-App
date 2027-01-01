@@ -23,10 +23,14 @@ const SingleNote = () => {
   const params = useParams();
   const navigate = useNavigate();
   const { status, isError } = useSelector((state) => state.isNoteUpdated);
+  const { userInfo } = useSelector((state) => state.user);
 
   useEffect(() => {
     const fetching = async () => {
-      const res = await axios.get(`/api/notes/${params.id}`);
+      // Notes are private, so send the logged-in user's token
+      const res = await axios.get(`/api/notes/${params.id}`, {
+        headers: { Authorization: `Bearer ${userInfo?.token}` },
+      });
       const data = await res.data;
       setTitle(data.title);
       setContent(data.content);
@@ -34,7 +38,7 @@ const SingleNote = () => {
       setDate(data.updatedAt);
     };
     fetching();
-  }, [params.id, date]);
+  }, [params.id, date, userInfo]);
 
   const resetHandler = () => {
     setTitle("");
