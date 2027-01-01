@@ -1,7 +1,8 @@
 const express = require("express");
 const dotenv = require("dotenv");
-const PORT = process.env.PORT || 5000;
+// Load .env first, so PORT and the other settings are available
 dotenv.config();
+const PORT = process.env.PORT || 5000;
 const cors = require("cors");
 const connection = require("./config/db");
 const userRouter = require("./routes/userRoute");
