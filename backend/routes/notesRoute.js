@@ -10,7 +10,7 @@ notesRouter.get("/", protect, notesController.getAllNotes);
 notesRouter.post("/create", protect, notesController.createNote);
 
 // get a single note
-notesRouter.get("/:id", notesController.getASingleNoteById);
+notesRouter.get("/:id", protect, notesController.getASingleNoteById);
 
 // update a note
 notesRouter.put("/:id", protect, notesController.updateNote);
